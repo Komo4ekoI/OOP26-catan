@@ -1,7 +1,7 @@
 package it.unibo.catan;
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
+//import static org.junit.jupiter.api.Assertions.assertFalse;
+//import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import org.junit.jupiter.api.Test;
 
@@ -10,5 +10,7 @@ import org.junit.jupiter.api.Test;
  */
 class AppTest {
     @Test
-    void main() {}
+    void main() {
+        IO.println("Hello world");
+    }
 }

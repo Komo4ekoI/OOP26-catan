@@ -5,6 +5,13 @@ package it.unibo.catan;
  */
 public final class CatanApp {
 
+    /**
+     * Test.
+     */
+    private CatanApp() {
+        // No init.
+    }
+
     static void main() {
         IO.println("WIP!");
     }
