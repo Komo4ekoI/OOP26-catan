@@ -23,4 +23,15 @@ public record HexCoord(int q, int r) {
     public int s() {
         return -q - r;
     }
+
+    /**
+     * Build new hex position with provided coordinates.
+     *
+     * @param q column
+     * @param r row
+     * @return new {@code HexCoord} instance
+     */
+    public static HexCoord of(final int q, final int r) {
+        return new HexCoord(q, r);
+    }
 }
