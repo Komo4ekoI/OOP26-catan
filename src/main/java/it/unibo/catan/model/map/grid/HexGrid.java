@@ -39,7 +39,7 @@ public interface HexGrid {
      * @throws IllegalArgumentException if {@code radius} is negative
      * @throws NullPointerException if {@code center} is null
      */
-    Set<HexCoord> ring(HexCoord center, int radius);
+    Set<HexCoord> disk(HexCoord center, int radius);
 
     /**
      * Get the coordinates of all hexagons that lie on the radius.
@@ -52,7 +52,7 @@ public interface HexGrid {
      * @throws IllegalArgumentException if {@code radius} is negative
      * @throws NullPointerException if {@code center} is null
      */
-    Set<HexCoord> disk(HexCoord center, int radius);
+    Set<HexCoord> ring(HexCoord center, int radius);
 
     /**
      * Get the positions of the vertices of a hexagon.
