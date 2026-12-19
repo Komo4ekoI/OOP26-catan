@@ -19,13 +19,39 @@ repositories { // Where to search for dependencies
     mavenCentral()
 }
 
+java {
+    toolchain {
+        languageVersion.set(JavaLanguageVersion.of(25))
+    }
+}
+
+val javaFXModules = listOf(
+    "base", "controls", "fxml", "swing", "graphics"
+)
+val macPlatform = providers.gradleProperty("javafxMacPlatform")
+    .orElse("mac-aarch64")
+    .get()
+val supportedPlatform = listOf("linux", macPlatform, "win")
+
 dependencies {
     // Suppressions for SpotBugs
     compileOnly("com.github.spotbugs:spotbugs-annotations:4.10.5")
 
     // Maven dependencies are composed by a group name, a name and a version, separated by colons
-    implementation("com.omertron:API-OMDB:1.5")
-    implementation("org.jooq:jool:0.9.16")
+    val javaFxVersion = "25.0.2"
+    for (platform in supportedPlatform) {
+        for (module in javaFXModules) {
+            implementation("org.openjfx:javafx-$module:$javaFxVersion:$platform") {
+                isTransitive = false
+            }
+        }
+    }
+
+    add("pmdAux", files(
+        javaToolchains.launcherFor(java.toolchain).map {
+            it.metadata.installationPath.file("lib/jrt-fs.jar")
+        }
+    ))
 
     /*
      * Simple Logging Facade for Java (SLF4J)
