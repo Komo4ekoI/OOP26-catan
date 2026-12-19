@@ -1,0 +1,34 @@
+\documentclass[a4paper, 12pt]{report}
+
+% Packages
+\usepackage{alltt, fancyvrb, url}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\usepackage[italian]{babel}
+\usepackage[italian]{cleveref}
+
+\title{Relazione del progetto\\"Catan"}
+
+\author{Vadym Teliatnyk, Sara Comandini, \\Enrico Plazzi, Leonardo Camerani}
+\date{\today}
+
+% Document
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+
+\include{chapters/analysis}
+\include{chapters/design}
+\include{chapters/development}
+\include{chapters/comments}
+\appendix
+\include{chapters/guide}
+\include{chapters/exercises}
+
+
+\end{document}
