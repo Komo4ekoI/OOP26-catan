@@ -2,8 +2,126 @@
 
 \section{Descrizione e requisiti}\label{sec:descrizione-e-requisiti-analisi}
 
-Template
+Il software mira alla realizzazione di una versione leggermente semplificata del celebre
+gioco da tavolo "Catan"\footnote{\url{https://www.catan.com/catan}}.
+%
+La mappa di gioco è composta da territori esagonali, ciascuno dei quali produce un tipo di risorsa
+ed è contrassegnato da un numero, che servirà per capire quali terreni produrranno risorse dopo
+il lancio dei dadi.
+Fa eccezione il deserto che non produce risorse non avendo un numero e ospita il famigerato brigante
+all'inizio della partita.
+I giocatori possono costruire strade, colonie,
+e trasformare le colonie in città, pagando le risorse necessarie.
+Con le risorse si possono, inoltre, acquistare le carte sviluppo,
+che permettono di compiere azioni particolarmente vantaggiose.
+La vittoria si guadagna raggiungendo 10 punti, ottenibili costruendo
+colonie e città, realizzando la strada più lunga e schierando l'esercito più grande
+(almeno 3 carte cavaliere giocate).
+\paragraph{}
+\textbf{Requisiti funzionali}
+\begin{itemize}
+\item A ogni turno il giocatore lancia i dadi, i numeri dal 2 al 12, 7 escluso,
+      producono risorse.
+
+\item Se esce un 7, chi ha 7 o più carte risorse, ne scarta la metà arrotondata per difetto.
+
+\item Chi possiede un edificio su un vertice di un territorio con il numero uscito,
+      riceve la risorsa relativa al terreno solo se non è presente il brigante su di esso.
+
+\item Dopo il lancio, il giocatore può scegliere di commerciare con gli altri giocatori,
+      con la riserva, con i porti e, successivamente, costruire strade ed edifici
+      con le risorse a disposizione oppure comprare carte sviluppo.
+      La scelta dell'ordine delle azioni è arbitraria.
+
+\item Il giocatore che ha effettuato 7 con i dadi sposta il brigante su un altro territorio a sua
+      scelta e può rubare una carta risorsa casuale a un giocatore che ha un edificio sul territorio.
+      Finché il brigante vi rimane, quel territorio non produce risorse.
+
+\item Le carte sviluppo si compongono di tre categorie:
+      \begin{itemize}
+      \item La carta "cavaliere" che, una volta giocata, permette al giocatore di spostare
+            il brigante, senza dover scartare le carte risorse nel caso fossero più di 6.
+
+      \item La carta "punto vittoria" che fa guadagnare un punto per ogni carta di quel tipo.
+
+      \item Le carte "progresso" che permettono, in base alla tipologia scritta sulla carta, di:
+            prendere due risorse, costruire due strade gratuitamente, scegliere una risorsa
+            e raccogliere tutte quelle dello stesso tipo dagli altri giocatori.
+
+      \end{itemize}
+
+\end{itemize}
+\paragraph{}
+\textbf{Requisiti non funzionali}
+
+\begin{itemize}
+\item L'interfaccia e la plancia di gioco dovranno essere chiare e intuitive,
+      anche per chi non conosce il gioco.
+
+\item Il software dovrà funzionare su \textit{Windows, Linux e macOS\@}.
+
+\item I giocatori dovranno giocare tutti dallo stesso dispositivo,
+      condividendo l'interfaccia di gioco.
+
+\end{itemize}
 
 \section{Modello del dominio}\label{sec:modello-del-dominio-analisi}
 
-Template
+Catan si gioca in 4 giocatori, si compone di una plancia di gioco formata da tasselli esagonali:
+essi rappresentano i terreni che producono le varie risorse.
+I terreni sono:
+\begin{itemize}
+\item pascolo: produce le pecore
+\item montagna: produce le pietre
+\item miniera: produce i mattoni
+\item campo: produce il grano
+\item deserto: non produce nulla
+\end{itemize}
+Ogni giocatore è rappresentato da un colore (rosso, blu, bianco, arancione) e può avere
+fino a 19 pezzi (15 strade, 5 colonie, 4 città) del rispettivo colore.
+Inizialmente si parte posizionando due strade (nei vertici) e due colonie (nei lati) sulla plancia,
+assicurandosi di piazzare le colonie distanti almeno due vertici e le strade collegate a una colonia.
+Si sceglie il giocatore in base al numero più alto dei dadi e si procede in senso orario.
+Il posizionamento iniziale (una strada e una colonia) si effettua in due giri, ripetendo il procedimento
+nell'ordine inverso rispetto a prima (A, B, C, D -> D, C, B, A).
+Il gioco inizia dopo aver ricevuto dall'ultima colonia posizionata le rispettive risorse.
+\paragraph{}
+La prima fase di ogni turno è il lancio dei dadi: in base al risultato uscito
+i terreni producono le rispettive risorse; nel caso uscisse il 7, tutti i giocatori con più
+di 6 carte dovranno scartarne la metà arrotondata per difetto e successivamente
+il giocatore provvederà a spostare il brigante su un terreno e sceglierà un giocatore
+confinante a cui rubare una risorsa in maniera casuale.
+Un terreno occupato dal brigante non produce risorse.
+\paragraph{}
+La seconda fase consiste nel commercio: il giocatore può scegliere se scambiare risorse con:
+
+\begin{itemize}
+\item la riserva: dando 4 risorse uguali per una a scelta
+\item il porto: dandone 3 per una oppure, nei porti specializzati in una risorsa, due per una
+\item i giocatori: accordandosi sulle quantità, l'importante è non regalare risorse
+\end{itemize}
+
+Si può sempre commerciare con la riserva e con i giocatori, mentre è necessario avere una
+colonia/strada adiacente al porto per commerciare con quest'ultimo.
+
+\paragraph{}
+La terza fase riguarda la costruzione e l'acquisto di carte sviluppo: si possono comprare
+strade, colonie, città e carte sviluppo, pagando il rispettivo costo indicato nella legenda;
+in particolare si può comprare una città e posizionarla solo al posto di un'altra propria colonia,
+effettuando un upgrade.
+La seconda e la terza fase si possono ripetere più volte dopo la prima fase obbligatoria,
+le carte sviluppo si possono utilizzare dal turno successivo al'acquisto e sono: il cavaliere,
+i punti vittoria e le carte progresso.
+Ci sono due targhette che danno il bonus di un punto vittoria, queste sono:
+il giocatore con la strada più lunga continua (minimo 5 strade), il giocatore con più
+cavalieri giocati (minimo 3); il proprietario di quest'ultime cambia ogni volta che viene battuto
+il precedente, non è fisso.
+I PV (punti vittoria) si calcolano così:
+\begin{itemize}
+\item colonia: 1 PV
+\item città: 2 PV
+\item carte PV: 1 PV l'una
+\item strada più lunga: 1 PV
+\item cavalieri più numerosi: 1 PV
+\end{itemize}
+Il primo giocatore che riesce a guadagnarne 10, vince.
