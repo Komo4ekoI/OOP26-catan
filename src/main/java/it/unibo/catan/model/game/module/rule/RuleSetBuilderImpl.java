@@ -7,6 +7,9 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 
+/**
+ * Base RuleSetBuilder implementation.
+ */
 public final class RuleSetBuilderImpl implements RuleSetBuilder {
     private final Map<Class<? extends GameAction>, ActionHandler<? extends GameAction, ?>> rules = new HashMap<>();
 
@@ -28,7 +31,7 @@ public final class RuleSetBuilderImpl implements RuleSetBuilder {
     @Override
     @SuppressWarnings({"unchecked", "addHandler already filters the relationship between the action and the handler"})
     public RuleSet build() {
-        var copy = Map.copyOf(rules);
+        final var copy = Map.copyOf(rules);
         return new RuleSet() {
             @Override
             public <A extends GameAction> Optional<ActionHandler<A, ?>> getHandler(final A action) {
