@@ -2,7 +2,16 @@ package it.unibo.catan.model.player;
 
 import it.unibo.catan.model.resource.MutuableResourceHolder;
 
-public interface MutuablePlayer extends Player{
+/** A player whose status can be changed. */
+
+public interface MutuablePlayer extends Player {
+
+    /**
+     * Returns the player’s editable inventory.
+     *
+     * @return the inventory
+     */
+    @Override
     MutuableResourceHolder inventory();
-    //MutuablePieceSupply supply(); //TODO: delete comment when MutaublePieceSupply is created
+    //MutuablePieceSupply supply();
 }

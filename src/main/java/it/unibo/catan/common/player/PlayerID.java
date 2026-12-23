@@ -1,4 +1,9 @@
 package it.unibo.catan.common.player;
 
-public record PlayerID(String id) {
+/**
+ * A player’s unique identifier.
+ *
+ * @param value the numerical value of the identifier
+ */
+public record PlayerID(int value) {
 }

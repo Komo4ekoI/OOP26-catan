@@ -14,7 +14,7 @@ public interface GameAction {
     /**
      * Player who initiated an action.
      *
-     * @return id of the actor
+     * @return value of the actor
      */
     PlayerID actor();
 }
