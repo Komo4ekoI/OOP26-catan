@@ -16,3 +16,6 @@ bin/
 # Latex
 
 out/
+
+# MacOS
+.DS_Store
