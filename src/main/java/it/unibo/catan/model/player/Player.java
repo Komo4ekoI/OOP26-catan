@@ -11,10 +11,9 @@ public inventory() : ResourceHolder
 * */
 
 import it.unibo.catan.common.player.PlayerID;
-import it.unibo.catan.model.Color;
 
 public interface Player {
     PlayerID id();
     String getName();
-    Color getColor();
+    String getColor();  //TODO: decide how to use this fkn colors
 }
