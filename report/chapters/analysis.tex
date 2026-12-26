@@ -3,27 +3,35 @@
 \section{Descrizione e requisiti}\label{sec:descrizione-e-requisiti-analisi}
 
 Il software mira alla realizzazione di una versione leggermente semplificata del celebre
-gioco da tavolo "Catan"\footnote{\url{https://www.catan.com/catan}}.
+gioco da tavolo \("\)Catan"\footnote{\url{https://www.catan.com/catan}}.
 %
-La mappa di gioco è composta da territori esagonali, ciascuno dei quali produce un tipo di risorsa
-ed è contrassegnato da un numero, che servirà per capire quali terreni produrranno risorse dopo
+La mappa di gioco è composta da terreni esagonali, ciascuno dei quali produce un tipo di materia
+prima ed è contrassegnato da un numero, che servirà per capire quali terreni produrranno risorse dopo
 il lancio dei dadi.
-Fa eccezione il deserto che non produce risorse non avendo un numero e ospita il famigerato brigante
-all'inizio della partita.
-I giocatori possono costruire strade, colonie,
-e trasformare le colonie in città, pagando le risorse necessarie.
+Fa eccezione il deserto che non produce materie prime non avendo un numero e ospita
+il famigerato brigante all'inizio della partita.
+I giocatori possono costruire strade, colonie e trasformare le colonie in città,
+pagando le risorse necessarie.
 Con le risorse si possono, inoltre, acquistare le carte sviluppo,
-che permettono di compiere azioni particolarmente vantaggiose.
-La vittoria si guadagna raggiungendo 10 punti, ottenibili costruendo
-colonie e città, realizzando la strada più lunga e schierando l'esercito più grande
-(almeno 3 carte cavaliere giocate).
+esse permettono di compiere azioni particolarmente vantaggiose, quali prendere strade e
+materie prime gratis, rubare risorse dagli altri giocatori spostare il brigante e guadagnare punti
+vittoria.
+La vittoria si conquista raggiungendo 10 punti in totale, ottenibili costruendo
+colonie e città, realizzando la strada più lunga (almeno 5 strade adiacenti continue) e
+schierando l'esercito più grande (almeno 3 carte cavaliere giocate).
 \paragraph{}
 \textbf{Requisiti funzionali}
 \begin{itemize}
-\item A ogni turno il giocatore lancia i dadi, i numeri dal 2 al 12, 7 escluso,
-      producono risorse.
+\item A ogni turno il giocatore lancia entrambi i dadi e fa la somma tra questi,
+      i numeri dal 2 al 12, 7 escluso, producono risorse sui relativi terreni con il numero uscito.
+      Si evidenzia che i numeri 6 e 8 hanno una probabilità maggiore di uscire e per questo
+      vengono contrassegnati con un numero di colore rosso.
 
-\item Se esce un 7, chi ha 7 o più carte risorse, ne scarta la metà arrotondata per difetto.
+\item Se esce un 7, tutti i giocatori con più di 6 carte risorse ne scartano la metà arrotondata per difetto.
+      Il giocatore che ha lanciato i dadi deve spostare il brigante su un altro terreno (
+      deve obbligatoriamente cambiare la posizione, non può stanziare per due turni consecutivi
+      sullo stesso terreno) e scegliere un giocatore che ha almeno un edificio sui vertici del
+      terreno in cui ha posizionato il brigante a cui rubare una risorsa casuale dal suo mazzo.
 
 \item Chi possiede un edificio su un vertice di un territorio con il numero uscito,
       riceve la risorsa relativa al terreno solo se non è presente il brigante su di esso.
@@ -82,9 +90,9 @@ fino a 19 pezzi (15 strade, 5 colonie, 4 città) del rispettivo colore.
 Inizialmente si parte posizionando due strade (nei vertici) e due colonie (nei lati) sulla plancia,
 assicurandosi di piazzare le colonie distanti almeno due vertici e le strade collegate a una colonia.
 Si sceglie il giocatore in base al numero più alto dei dadi e si procede in senso orario.
-Il posizionamento iniziale (una strada e una colonia) si effettua in due giri, ripetendo il procedimento
+Il posizionamento iniziale (una strada e una colonia per volta) si effettua in due giri, ripetendo il procedimento
 nell'ordine inverso rispetto a prima (A, B, C, D -> D, C, B, A).
-Il gioco inizia dopo aver ricevuto dall'ultima colonia posizionata le rispettive risorse.
+Il gioco inizia dopo aver ricevuto, dall'ultima colonia posizionata, le rispettive risorse.
 \paragraph{}
 La prima fase di ogni turno è il lancio dei dadi: in base al risultato uscito
 i terreni producono le rispettive risorse; nel caso uscisse il 7, tutti i giocatori con più
@@ -112,7 +120,7 @@ effettuando un upgrade.
 La seconda e la terza fase si possono ripetere più volte dopo la prima fase obbligatoria,
 le carte sviluppo si possono utilizzare dal turno successivo all'acquisto e sono: il cavaliere,
 i punti vittoria e le carte progresso.
-Ci sono due targhette che danno il bonus di un punto vittoria, queste sono:
+Ci sono due targhette che danno il bonus di due punti vittoria, queste sono:
 il giocatore con la strada più lunga continua (minimo 5 strade), il giocatore con più
 cavalieri giocati (minimo 3); il proprietario di quest'ultime cambia ogni volta che viene battuto
 il precedente, non è fisso.
@@ -121,7 +129,7 @@ I PV (punti vittoria) si calcolano così:
 \item colonia: 1 PV
 \item città: 2 PV
 \item carte PV: 1 PV l'una
-\item strada più lunga: 1 PV
-\item cavalieri più numerosi: 1 PV
+\item strada più lunga: 2 PV
+\item cavalieri più numerosi: 2 PV
 \end{itemize}
 Il primo giocatore che riesce a guadagnarne 10, vince.
