@@ -90,93 +90,103 @@ più grande, aggiornandone i proprietari durante la partita.
 
 \section{Modello del dominio}\label{sec:modello-del-dominio-analisi}
 
-Catan si gioca in 4 giocatori, ciascuno identificato da un colore (rosso, blu, bianco, arancione),
-si compete individualmente per il raggiungimento di almeno 10 punti vittoria.
-La plancia di gioco è formata da 19 tasselli esagonali:
-ognuno è caratterizzato da una tipologia e, a eccezione del deserto,
-da un numero associato alla produzione di materie prime.
+Catan si gioca in 4 giocatori (player), ciascuno identificato da un colore (rosso, blu, bianco, arancione),
+si compete individualmente per il raggiungimento di almeno 10 punti vittoria (PV).
+\paragraph{}
+La plancia di gioco è formata da 19 tasselli esagonali (exe):
+ognuno è caratterizzato da una tipologia (resource kind) e, a eccezione del deserto,
+da un numero associato alla produzione di materie prime (resource).
 Le tipologie di terreno sono:
-I terreni sono:
 \begin{itemize}
-\item pascolo: produce la lana;
-\item montagna: produce il minerale;
-\item collina: produce l'argilla;
-\item campo: produce il grano;
-\item foresta: produce il legno;
-\item deserto: nessuna.
+\item pascolo (pasture): produce la lana (wool);
+\item montagna (mountain): produce il minerale (ore);
+\item collina (hill): produce l'argilla (brick);
+\item campo (field): produce il grano (grain);
+\item foresta (forest): produce il legno (lumber);
+\item deserto (desert): nessuna.
 \end{itemize}
 
-Ogni terreno è delimitato da sei lati e sei vertici, che possono essere condivisi con i terreni adiacenti.
+Ogni terreno ha la sua posizione (exePos) è delimitato da sei lati (edge) e sei vertici (vertex),
+che possono essere condivisi con i terreni adiacenti.
 Ciascun lato collega esattamente due vertici.
-I lati costituiscono le posizioni sulle quali possono essere costruite le strade,
-mentre sui vertici colonie e città.
+I lati costituiscono le posizioni (edgePos) sulle quali possono essere costruite le strade (road),
+mentre sui vertici (vertexPos) colonie e città.
+Le colonie (settlement) e le città (city) rappresentano due tipologie di edificio (building).
 Un lato può ospitare al massimo una strada, mentre un vertice al massimo un edificio.
-Le colonie/città non possono essere posizionate su due vertici adiacenti e le strade devono
-essere necessariamente collegate a una colonia/città o a una fila di strade sempre collegate
-a quest'ultime.
-
-Ogni giocatore ha a disposizione 24 pezzi del proprio colore (15 strade, 5 colonie, 4 città).
-Le colonie e le città rappresentano due tipologie di edificio.
+Gli edifici non possono essere posizionati su due vertici adiacenti e le strade devono
+essere necessariamente collegate a un edificio o a una fila di strade sempre collegate
+a questi ultimi.
+\paragraph{}
+Ogni giocatore ha a disposizione 24 pezzi (piece) del proprio colore (15 strade, 5 colonie, 4 città).
 Una colonia può essere trasformata in una città, mantenendo la propria posizione sulla plancia.
 La tipologia dell'edificio determina sia il suo valore in punti vittoria sia la quantità di materie
-prime ricevute dal giocatore quando un terreno adiacente produce: una risorsa per ciascuna colonia
-e due per ciascuna città.
-
-Ciascun giocatore possiede un insieme di carte materia prima, utilizzabili per costruire strade
-ed edifici, acquistare carte sviluppo ed effettuare scambi.
+prime ricevute dal giocatore quando un terreno adiacente produce la sua materia prima.
+Si guadagna una risorsa per ciascuna colonia e due per ciascuna città.
+Ciascun giocatore possiede un insieme di carte materia prima (inventory), utilizzabili per costruire
+strade ed edifici, acquistare carte sviluppo (development card) ed effettuare scambi.
 La riserva comune ha inizialmente 19 carte per ognuna delle cinque risorse.
-
-Inizialmente si parte posizionando due strade (nei lati) e due colonie (nei vertici) sulla plancia,
-assicurandosi di piazzare le colonie distanti almeno due vertici e le strade collegate a una colonia.
-Si sceglie il giocatore in base al numero più alto dei dadi e si procede in senso orario.
-Il posizionamento iniziale (una strada e una colonia per volta) si effettua in due giri, ripetendo il procedimento
-nell'ordine inverso rispetto a prima (A, B, C, D -> D, C, B, A).
-Il gioco inizia dopo aver ricevuto, dall'ultima colonia posizionata, le rispettive risorse.
 \paragraph{}
-La prima fase di ogni turno è il lancio dei dadi: in base al risultato uscito
-i terreni producono le rispettive risorse (la colonia prende una risorsa mentre la città due);
-nel caso uscisse il 7, tutti i giocatori con più
-di 7 carte dovranno scartarne la metà arrotondata per difetto e successivamente
-il giocatore provvederà a spostare il brigante su un terreno e sceglierà un giocatore
-confinante a cui rubare una risorsa in maniera casuale.
+Si sceglie il giocatore iniziale in base al numero più alto dei dadi (dice) e si procede in senso orario.
+Inizialmente si parte posizionando due strade e due colonie sulla plancia, rispettando le regole di
+posizionamento e procedendo in questo modo: a turno si collocano una strada e una colonia seguendo
+l'ordine precedentemente scelto, dopodiché si inverte l'ordine (ovvero partendo questa volta
+dall'ultimo che ha messo i propri pezzi) e si collocano l'altra strada e l'altra colonia.
+Esempio: (A, B, C, D -> D, C, B, A).
+Quando tutti hanno posizionato i propri pezzi, ognuno riceve, dall'ultima colonia posizionata,
+le rispettive risorse.
+\paragraph{}
+La prima fase di ogni turno è il lancio dei due dadi: in base al risultato uscito (result), ovvero
+la somma dei risultati dei dadi, i terreni con il numero corrispondente producono le rispettive
+risorse.
+Nel caso uscisse il 7, tutti i giocatori con più
+di 7 carte risorsa dovranno scartarne la metà arrotondata per difetto e successivamente
+il giocatore provvederà a spostare il brigante (robber) su un terreno e sceglierà un giocatore
+con edifici confinanti a cui rubare una risorsa in maniera casuale.
 Un terreno occupato dal brigante non produce risorse.
 \paragraph{}
-Ciascun giocatore possiede un insieme di carte materia prima, utilizzabili per effettuare
-costruzioni, acquistare carte sviluppo e commerciare.
-La partita dispone di una riserva comune contenente inizialmente 19 carte per ciascuna tipologia
-di materia prima.
-Sulla costa della plancia sono presenti dei porti, ciascuno associato a due vertici e caratterizzato
-da un rapporto di scambio.
-Un giocatore ha accesso a un porto quando possiede una colonia o una città su uno dei suoi vertici.
-
+È presente la riserva comune (bank) contenente:
 \begin{itemize}
-\item la riserva: dando 4 risorse uguali per una a scelta
-\item il porto: dandone 3 per una oppure, nei porti specializzati in una risorsa, due per una
-\item i giocatori: accordandosi sulle quantità, l'importante è non regalare risorse
+\item 19 carte per ciascuna tipologia di materia prima;
+\item 14 carte cavaliere (knight);
+\item 6 carte progresso(progress card);
+\item 5 carte punto vittoria (pv card).
 \end{itemize}
 
-Si può sempre commerciare (esclusivamente durante il proprio turno) con la riserva e con i giocatori,
-mentre è necessario avere una colonia/città adiacente al porto per commerciare con quest'ultimo.
+Sulla costa della plancia sono presenti dei porti (harbor), ciascuno associato a due vertici e
+caratterizzato da un rapporto di scambio tra risorse.
+Un giocatore ha accesso a un porto quando possiede un edificio su uno dei suoi vertici.
+\paragraph{}
+Si può sempre commerciare, esclusivamente durante il proprio turno, con la riserva e con i giocatori;
+mentre è necessario avere accesso al porto per commerciare con quest'ultimo.
+Si può scambiare (trade) con:
+\begin{itemize}
+\item la riserva: dando 4 risorse uguali per una a scelta (4:1);
+\item il porto: dandone 3 per una (3:1) oppure, nei porti specializzati in una risorsa, due per una (2:1);
+\item i giocatori: accordandosi sulle quantità, l'importante è non regalare risorse (no 0:N o N:0).
+\end{itemize}
 
 \paragraph{}
-La terza fase riguarda la costruzione e l'acquisto di carte sviluppo: si possono comprare
+La terza fase riguarda la costruzione (build) e l'acquisto (buy) di carte sviluppo: si possono comprare
 strade, colonie, città e carte sviluppo, pagando il rispettivo costo indicato nella legenda;
 in particolare si può comprare una città e posizionarla solo al posto di un'altra propria colonia,
 effettuando un upgrade.
-La seconda e la terza fase si possono ripetere più volte dopo la prima fase obbligatoria,
+La seconda e la terza fase si possono ripetere più volte dopo la prima fase obbligatoria (variante
+del gioco rispetto alle regole ufficiali del gioco da tavolo),
 le carte sviluppo si possono utilizzare dal turno successivo (carte punti vittoria escluse)
 all'acquisto e solo una per turno, queste sono: il cavaliere, i punti vittoria e le carte progresso.
-Ci sono due targhette che danno il bonus di due punti vittoria, queste sono:
-il giocatore con la strada più lunga continua (minimo 5 strade), il giocatore con più
-cavalieri giocati (minimo 3); il proprietario di quest'ultime cambia ogni volta che viene battuto
-il precedente, non è fisso.
+Ci sono due targhette (special card) che danno il bonus di due punti vittoria, queste sono:
+\begin{itemize}
+\item il giocatore con la strada più lunga continua (minimo 5 strade);
+\item il giocatore con più cavalieri giocati (minimo 3).
+\end{itemize}
+Il proprietario di quest'ultime cambia ogni volta che viene battuto il precedente, non è fisso.
 I PV (punti vittoria) si calcolano così:
 \begin{itemize}
-\item colonia: 1 PV
-\item città: 2 PV
-\item carte PV: 1 PV l'una
-\item strada più lunga: 2 PV
-\item cavalieri più numerosi: 2 PV
+\item per ogni colonia piazzata: 1 PV;
+\item per ogni città piazzata: 2 PV;
+\item per ogni carte PV giocata: 1 PV;
+\item essere in possesso della targhetta strada più lunga: 2 PV;
+\item essere in possesso della targhetta cavalieri più numerosi: 2 PV\@.
 \end{itemize}
 
 La vittoria si conquista raggiungendo almeno 10 punti vittoria durante il proprio turno,
