@@ -15,8 +15,8 @@ il famigerato brigante all'inizio della partita.
 I giocatori possono costruire strade, colonie e trasformare le colonie in città,
 pagando le risorse necessarie.
 Con le risorse si possono, inoltre, acquistare le carte sviluppo,
-esse permettono di compiere azioni particolarmente vantaggiose, quali prendere strade e
-materie prime gratis, rubare risorse dagli altri giocatori spostare il brigante e guadagnare punti
+esse permettono di compiere azioni particolarmente vantaggiose, quali costruire strade e
+ottenere materie prime gratuitamente, rubare risorse dagli altri giocatori spostare il brigante e guadagnare punti
 vittoria.
 La vittoria si conquista raggiungendo 10 punti in totale, ottenibili costruendo
 colonie e città, realizzando la strada più lunga (almeno 5 strade adiacenti continue) e
@@ -24,9 +24,9 @@ schierando l'esercito più grande (almeno 3 carte cavaliere giocate).
 \paragraph{}
 \textbf{Requisiti funzionali}
 \begin{itemize}
-\item Inizializzazione della partita e la configurazione della plancia
+\item Inizializzazione della partita e configurazione della plancia
       nel rispetto delle regole di gioco.
-\item Gestione dell'ordine dei turni e il posizionamento iniziale delle strade e delle colonie.
+\item Gestione dell'ordine dei turni e del posizionamento iniziale delle strade e delle colonie.
 
 \item A ogni turno il giocatore lancia entrambi i dadi e fa la somma tra questi,
       i numeri dal 2 al 12, 7 escluso, producono risorse sui relativi terreni con il numero uscito.
@@ -44,14 +44,15 @@ schierando l'esercito più grande (almeno 3 carte cavaliere giocate).
       riceve una risorsa per ogni colonia e due per ogni città adiacente al terreno produttivo
       solo se non è presente il brigante su di esso.
 
-\item Gestire della riserva limitata di materie prime e la loro distribuzione
+\item Gestione della riserva limitata di materie prime e la loro distribuzione
       in funzione delle quantità disponibili e delle regole di produzione.
 
 
 \item Dopo il lancio, il giocatore può scegliere di commerciare con gli altri giocatori,
       con la riserva, con i porti e, successivamente, costruire strade ed edifici
       con le risorse a disposizione oppure comprare carte sviluppo.
-      La scelta dell'ordine delle azioni è arbitraria.
+      Le azioni di commercio e costruzione possono essere alternate liberamente.
+
 
 \item Le carte sviluppo si compongono di tre categorie:
       \begin{itemize}
@@ -69,7 +70,7 @@ schierando l'esercito più grande (almeno 3 carte cavaliere giocate).
 
 \item Il sistema dovrà assegnare i bonus speciali relativi alla strada più lunga e all'esercito
 più grande, aggiornandone i proprietari durante la partita.
-\item Calcolo dei punti vittoria punti vittoria dei giocatori e determinare il vincitore.
+\item Calcolo dei punti vittoria dei giocatori e determinare il vincitore.
 
 \end{itemize}
 \paragraph{}
@@ -93,8 +94,8 @@ più grande, aggiornandone i proprietari durante la partita.
 Catan si gioca in 4 giocatori (player), ciascuno identificato da un colore (rosso, blu, bianco, arancione),
 si compete individualmente per il raggiungimento di almeno 10 punti vittoria (PV).
 \paragraph{}
-La plancia di gioco è formata da 19 tasselli esagonali (exe):
-ognuno è caratterizzato da una tipologia (resource kind) e, a eccezione del deserto,
+La plancia di gioco è formata da 19 tasselli esagonali (hex):
+ognuno è caratterizzato da una tipologia (terrain type) e, a eccezione del deserto,
 da un numero associato alla produzione di materie prime (resource).
 Le tipologie di terreno sono:
 \begin{itemize}
@@ -106,7 +107,7 @@ Le tipologie di terreno sono:
 \item deserto (desert): nessuna.
 \end{itemize}
 
-Ogni terreno ha la sua posizione (exePos) è delimitato da sei lati (edge) e sei vertici (vertex),
+Ogni terreno ha la sua posizione (hexPos) è delimitato da sei lati (edge) e sei vertici (vertex),
 che possono essere condivisi con i terreni adiacenti.
 Ciascun lato collega esattamente due vertici.
 I lati costituiscono le posizioni (edgePos) sulle quali possono essere costruite le strade (road),
@@ -171,7 +172,7 @@ strade, colonie, città e carte sviluppo, pagando il rispettivo costo indicato n
 in particolare si può comprare una città e posizionarla solo al posto di un'altra propria colonia,
 effettuando un upgrade.
 La seconda e la terza fase si possono ripetere più volte dopo la prima fase obbligatoria (variante
-del gioco rispetto alle regole ufficiali del gioco da tavolo),
+del regolamento ufficiale),
 le carte sviluppo si possono utilizzare dal turno successivo (carte punti vittoria escluse)
 all'acquisto e solo una per turno, queste sono: il cavaliere, i punti vittoria e le carte progresso.
 Ci sono due targhette (special card) che danno il bonus di due punti vittoria, queste sono:
@@ -184,7 +185,7 @@ I PV (punti vittoria) si calcolano così:
 \begin{itemize}
 \item per ogni colonia piazzata: 1 PV;
 \item per ogni città piazzata: 2 PV;
-\item per ogni carte PV giocata: 1 PV;
+\item per ogni carte PV posseduta: 1 PV;
 \item essere in possesso della targhetta strada più lunga: 2 PV;
 \item essere in possesso della targhetta cavalieri più numerosi: 2 PV\@.
 \end{itemize}
@@ -192,3 +193,21 @@ I PV (punti vittoria) si calcolano così:
 La vittoria si conquista raggiungendo almeno 10 punti vittoria durante il proprio turno,
 ottenibili attraverso la costruzione di colonie e città, le carte punto vittoria e
 l'assegnazione dei bonus speciali.
+
+Tra gli aspetti particolarmente complessi del dominio
+si individua la topologia della plancia, nella quale
+terreni adiacenti condividono lati e vertici.
+Tali relazioni sono fondamentali per determinare
+la validità delle costruzioni, la produzione delle
+materie prime e l'accesso ai porti.
+
+Un ulteriore aspetto di complessità riguarda
+la determinazione della strada più lunga, poiché
+la rete stradale di un giocatore può presentare
+ramificazioni, cicli e interruzioni causate
+dalle costruzioni degli avversari.
+
+Anche la gestione dei turni risulta particolarmente
+rilevante, in quanto le azioni disponibili dipendono
+dallo stato della partita e dagli eventi verificatisi
+durante il turno.
