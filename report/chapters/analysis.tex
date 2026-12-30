@@ -94,20 +94,20 @@ più grande, aggiornandone i proprietari durante la partita.
 Catan si gioca in 4 giocatori (player), ciascuno identificato da un colore (rosso, blu, bianco, arancione),
 si compete individualmente per il raggiungimento di almeno 10 punti vittoria (PV).
 \paragraph{}
-La plancia di gioco è formata da 19 tasselli esagonali (hex):
+La plancia di gioco è formata da 19 tasselli esagonali (tile):
 ognuno è caratterizzato da una tipologia (terrain type) e, a eccezione del deserto,
-da un numero associato alla produzione di materie prime (resource).
+da un numero associato alla produzione di materie prime (resourceKind).
 Le tipologie di terreno sono:
 \begin{itemize}
 \item pascolo (pasture): produce la lana (wool);
 \item montagna (mountain): produce il minerale (ore);
-\item collina (hill): produce l'argilla (brick);
+\item collina (hill): produce il mattone (brick);
 \item campo (field): produce il grano (grain);
 \item foresta (forest): produce il legno (lumber);
 \item deserto (desert): nessuna.
 \end{itemize}
 
-Ogni terreno ha la sua posizione (hexPos) è delimitato da sei lati (edge) e sei vertici (vertex),
+Ogni terreno ha la sua posizione (hexPos) ed è delimitato da sei lati (edge) e sei vertici (vertex),
 che possono essere condivisi con i terreni adiacenti.
 Ciascun lato collega esattamente due vertici.
 I lati costituiscono le posizioni (edgePos) sulle quali possono essere costruite le strade (road),
@@ -136,7 +136,7 @@ Esempio: (A, B, C, D -> D, C, B, A).
 Quando tutti hanno posizionato i propri pezzi, ognuno riceve, dall'ultima colonia posizionata,
 le rispettive risorse.
 \paragraph{}
-La prima fase di ogni turno è il lancio dei due dadi: in base al risultato uscito (result), ovvero
+La prima fase di ogni turno è il lancio dei due dadi: in base al risultato uscito (roll), ovvero
 la somma dei risultati dei dadi, i terreni con il numero corrispondente producono le rispettive
 risorse.
 Nel caso uscisse il 7, tutti i giocatori con più
@@ -191,8 +191,8 @@ I PV (punti vittoria) si calcolano così:
 \end{itemize}
 
 La vittoria si conquista raggiungendo almeno 10 punti vittoria durante il proprio turno,
-ottenibili attraverso la costruzione di colonie e città, le carte punto vittoria e
-l'assegnazione dei bonus speciali.
+ottenibili attraverso: la costruzione di colonie e città, il possedimento
+di carte punto vittoria e l'assegnazione dei bonus speciali.
 
 Tra gli aspetti particolarmente complessi del dominio
 si individua la topologia della plancia, nella quale
