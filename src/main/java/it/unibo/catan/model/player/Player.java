@@ -1,6 +1,7 @@
 package it.unibo.catan.model.player;
 
 import it.unibo.catan.common.player.PlayerID;
+import it.unibo.catan.model.piece.PieceSupply;
 import it.unibo.catan.model.resource.ResourceHolder;
 
 /** Read-only view of a player. */
@@ -33,4 +34,11 @@ public interface Player {
      * @return the inventory, read-only
      */
     ResourceHolder inventory();
+
+    /**
+     * Returns the piece supply of the player that is carrying.
+     *
+     * @return PieceSupply
+     */
+    PieceSupply supply();
 }
